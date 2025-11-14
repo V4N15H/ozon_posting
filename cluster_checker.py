@@ -150,6 +150,8 @@ def save_to_excel(data, filename):
     Сохраняет результаты в Excel.
     """
     df = pd.DataFrame(data)
+    df["order_id"] = df["order_id"].astype(str)
+    df["warehouse_id"] = df["warehouse_id"].astype(str)
     df.to_excel(filename, index=False)
     print(f"Результаты сохранены в {filename}")
 
@@ -167,3 +169,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
